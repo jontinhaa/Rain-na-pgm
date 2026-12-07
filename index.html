@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rain na PGM</title>
+  <meta name="description" content="Chance de chuva em Paragominas, com aviso quando for alta.">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rain na PGM">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Rain na PGM</h1>
+      <p class="sub">Paragominas · <span id="atualizado">carregando…</span></p>
+    </header>
+
+    <section id="destaque" class="card destaque">
+      <p class="rotulo">Chance de chuva agora</p>
+      <p class="numero"><span id="chance-agora">--</span><small>%</small></p>
+      <p id="resumo" class="resumo">Buscando a previsão…</p>
+    </section>
+
+    <section id="alerta" class="card alerta" hidden>
+      <strong>Alerta de chuva</strong>
+      <span id="alerta-texto"></span>
+    </section>
+
+    <section class="card">
+      <h2>Próximas 24 horas</h2>
+      <div id="horas" class="horas" aria-label="Chance de chuva por hora"></div>
+    </section>
+
+    <section class="card">
+      <h2>Próximos dias</h2>
+      <ul id="dias" class="dias"></ul>
+    </section>
+
+    <section class="card avisos">
+      <h2>Avisos no celular</h2>
+      <p id="aviso-status">Te aviso quando a chance passar de 70% nas próximas 12 horas ou quando a previsão do dia passar de 5 mm.</p>
+      <button id="ativar" type="button">Ativar avisos</button>
+    </section>
+
+    <footer>Previsão: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · feito por <a href="https://github.com/jontinhaa" target="_blank" rel="noopener">Jhonatan</a></footer>
+  </main>
+  <script src="chuva.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
