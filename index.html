@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rain na PGM</title>
-  <meta name="description" content="Chance de chuva em Paragominas, com aviso quando for alta.">
+  <meta name="description" content="O tempo em Paragominas agora, a última chuva e a chance de chover.">
   <meta name="theme-color" content="#0e2a47">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
@@ -14,17 +14,35 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
+<body class="tema-carregando">
+  <!-- Céu de fundo: sol, lua, estrelas, nuvens e chuva aparecem conforme o tema -->
+  <div class="ceu" aria-hidden="true">
+    <div class="estrelas"></div>
+    <div class="astro"></div>
+    <div class="nuvem n1"></div>
+    <div class="nuvem n2"></div>
+    <div class="nuvem n3"></div>
+    <div class="chuva-cai"></div>
+    <div class="chuva-cai perto"></div>
+  </div>
+
   <main>
     <header>
       <h1>Rain na PGM</h1>
       <p class="sub">Paragominas · <span id="atualizado">carregando…</span></p>
     </header>
 
-    <section id="destaque" class="card destaque">
-      <p class="rotulo">Chance de chuva agora</p>
-      <p class="numero"><span id="chance-agora">--</span><small>%</small></p>
-      <p id="resumo" class="resumo">Buscando a previsão…</p>
+    <p id="demo-aviso" class="demo-aviso" hidden></p>
+
+    <section id="agora" class="card agora" aria-live="polite">
+      <p class="rotulo">Agora em Paragominas</p>
+      <p id="status-chuva" class="status">Buscando o tempo…</p>
+      <p id="tempo-desc" class="tempo-desc"></p>
+      <div class="ultima">
+        <p class="ultima-rotulo" id="ultima-rotulo">Última chuva</p>
+        <p class="ultima-quando" id="ultima-quando">--</p>
+        <p class="ultima-detalhe" id="ultima-detalhe"></p>
+      </div>
     </section>
 
     <section id="alerta" class="card alerta" hidden>
@@ -32,9 +50,22 @@
       <span id="alerta-texto"></span>
     </section>
 
+    <section id="destaque" class="card destaque">
+      <div>
+        <p class="rotulo">Chance de chuva nesta hora</p>
+        <p id="resumo" class="resumo"></p>
+      </div>
+      <p class="numero"><span id="chance-agora">--</span><small>%</small></p>
+    </section>
+
     <section class="card">
       <h2>Próximas 24 horas</h2>
       <div id="horas" class="horas" aria-label="Chance de chuva por hora"></div>
+    </section>
+
+    <section class="card">
+      <h2>Chuva nos últimos 7 dias</h2>
+      <div id="historico" class="historico" aria-label="Milímetros de chuva por dia"></div>
     </section>
 
     <section class="card">
@@ -48,7 +79,7 @@
       <button id="ativar" type="button">Ativar avisos</button>
     </section>
 
-    <footer>Previsão: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · feito por <a href="https://github.com/jontinhaa" target="_blank" rel="noopener">Jhonatan</a></footer>
+    <footer>Tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · feito por <a href="https://github.com/jontinhaa" target="_blank" rel="noopener">Jhonatan</a></footer>
   </main>
   <script src="chuva.js"></script>
   <script src="app.js"></script>

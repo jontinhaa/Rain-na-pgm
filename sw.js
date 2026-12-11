@@ -1,7 +1,7 @@
 // Service worker: deixa o app abrir offline e checa a chuva em segundo plano (Android).
 importScripts('chuva.js');
-var VERSAO = 'rain-pgm-v2';
-var ARQUIVOS = ['./', 'index.html', 'app.js', 'chuva.js', 'estilo.css', 'manifest.webmanifest',
+var VERSAO = 'rain-pgm-v3';
+var ARQUIVOS = ['./', 'index.html', 'app.js', 'chuva.js', 'demo.js', 'estilo.css', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {

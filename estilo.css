@@ -1,34 +1,158 @@
 [hidden] { display: none !important; }
+
+/* Cada tema troca só estas variáveis; o resto da tela segue igual */
 :root {
-  --fundo: #0e2a47; --card: #163a5f; --texto: #eaf3fa; --suave: #9fb8cf;
-  --azul: #3ba7ff; --alerta: #ffb020; --linha: #24507c;
+  --ceu-topo: #0e2a47; --ceu-baixo: #163a5f;
+  --card: rgba(255, 255, 255, .07); --borda: rgba(255, 255, 255, .12);
+  --texto: #f2f7fc; --suave: #a9c0d6; --azul: #6cc4ff; --alerta: #ffb020; --linha: rgba(255, 255, 255, .14);
+  --nuvem: rgba(255, 255, 255, .85); --gota: rgba(215, 232, 255, .5);
 }
+.tema-limpo-dia     { --ceu-topo: #1267c4; --ceu-baixo: #62b6ee; --card: rgba(3, 38, 88, .34); --suave: #d6eafb; --azul: #9ad8ff; --nuvem: rgba(255, 255, 255, .9); }
+.tema-limpo-noite   { --ceu-topo: #040920; --ceu-baixo: #1b2b5e; --card: rgba(255, 255, 255, .07); --suave: #aab7dc; --azul: #86b6ff; }
+.tema-nublado-dia   { --ceu-topo: #50657b; --ceu-baixo: #9caebf; --card: rgba(26, 38, 52, .42); --suave: #e0e8f0; --azul: #a6d4ff; --nuvem: rgba(236, 241, 246, .92); }
+.tema-nublado-noite { --ceu-topo: #0f141d; --ceu-baixo: #2a3545; --card: rgba(255, 255, 255, .06); --suave: #a4aebd; --azul: #93b6dc; --nuvem: rgba(120, 134, 154, .55); }
+.tema-chuva-dia     { --ceu-topo: #2f4155; --ceu-baixo: #64788e; --card: rgba(16, 26, 38, .46); --suave: #d2dce6; --azul: #92cbff; --nuvem: rgba(150, 165, 182, .9); --gota: rgba(225, 238, 255, .55); }
+.tema-chuva-noite   { --ceu-topo: #060a11; --ceu-baixo: #1a2433; --card: rgba(255, 255, 255, .06); --suave: #98a5b6; --azul: #74aae3; --nuvem: rgba(70, 82, 100, .75); --gota: rgba(170, 195, 225, .4); }
+
 * { box-sizing: border-box; }
+html { background: var(--ceu-topo); }
 body {
-  margin: 0; background: var(--fundo); color: var(--texto);
+  margin: 0; color: var(--texto); min-height: 100vh;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
 }
-main { max-width: 480px; margin: 0 auto; padding: 16px; }
-header h1 { margin: 8px 0 0; font-size: 1.6rem; }
+
+/* ---------- Céu de fundo ---------- */
+.ceu {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, var(--ceu-topo) 0%, var(--ceu-baixo) 100%);
+}
+.ceu > div { position: absolute; opacity: 0; transition: opacity .8s ease; }
+
+/* Estrelas: só de noite */
+.estrelas {
+  inset: 0 0 35% 0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 8% 12%, #fff 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 22% 30%, #fff 50%, transparent 52%),
+    radial-gradient(1.8px 1.8px at 35% 8%, #fff 50%, transparent 52%),
+    radial-gradient(1.1px 1.1px at 47% 22%, #fff 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 58% 40%, #fff 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 66% 14%, #fff 50%, transparent 52%),
+    radial-gradient(1.7px 1.7px at 78% 33%, #fff 50%, transparent 52%),
+    radial-gradient(1.1px 1.1px at 88% 9%, #fff 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 94% 46%, #fff 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 14% 52%, #fff 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 40% 60%, #fff 50%, transparent 52%),
+    radial-gradient(1.1px 1.1px at 72% 58%, #fff 50%, transparent 52%);
+  animation: piscar 5s ease-in-out infinite alternate;
+}
+.tema-limpo-noite .estrelas { opacity: 1; }
+.tema-nublado-noite .estrelas { opacity: .25; }
+
+/* Sol ou lua, no canto de cima */
+.astro { width: 120px; height: 120px; top: 70px; right: -14px; border-radius: 50%; }
+.tema-limpo-dia .astro, .tema-nublado-dia .astro {
+  background: radial-gradient(circle, #fff6c9 0%, #ffd84d 45%, #ffb703 70%);
+  box-shadow: 0 0 60px 30px rgba(255, 214, 90, .45), 0 0 140px 70px rgba(255, 214, 90, .18);
+  animation: brilhar 6s ease-in-out infinite alternate;
+}
+.tema-limpo-dia .astro { opacity: 1; }
+.tema-nublado-dia .astro { opacity: .35; }
+.tema-limpo-noite .astro, .tema-nublado-noite .astro {
+  width: 84px; height: 84px; top: 84px; right: 24px;
+  background: transparent; box-shadow: inset -20px 10px 0 0 #f3efd8, 0 0 40px 6px rgba(243, 239, 216, .12);
+}
+.tema-limpo-noite .astro { opacity: 1; }
+.tema-nublado-noite .astro { opacity: .3; }
+
+/* Nuvens desenhadas em CSS que passam devagar */
+.nuvem { width: 220px; height: 64px; border-radius: 64px; background: var(--nuvem); filter: blur(1px); }
+.nuvem::before, .nuvem::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
+.nuvem::before { width: 96px; height: 96px; top: -48px; left: 34px; }
+.nuvem::after { width: 120px; height: 120px; top: -64px; left: 92px; }
+.n1 { top: 150px; left: -40px; animation: passar 70s linear infinite; }
+.n2 { top: 60px; left: 45%; transform: scale(.75); animation: passar 95s linear infinite -30s; }
+.n3 { top: 250px; left: 20%; transform: scale(1.15); animation: passar 120s linear infinite -60s; }
+.tema-limpo-dia .n2 { opacity: .55; }
+.tema-nublado-dia .nuvem, .tema-nublado-noite .nuvem,
+.tema-chuva-dia .nuvem, .tema-chuva-noite .nuvem { opacity: 1; }
+
+/* Chuva caindo: riscos finos em duas camadas (longe e perto) */
+.chuva-cai {
+  inset: -30% -30%; transform: rotate(12deg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='160'%3E%3Cg stroke='white' stroke-linecap='round' stroke-width='1.3'%3E%3Cline x1='12' y1='10' x2='12' y2='34'/%3E%3Cline x1='48' y1='70' x2='48' y2='92'/%3E%3Cline x1='86' y1='24' x2='86' y2='50'/%3E%3Cline x1='120' y1='96' x2='120' y2='118'/%3E%3Cline x1='30' y1='118' x2='30' y2='142'/%3E%3Cline x1='102' y1='140' x2='102' y2='158'/%3E%3Cline x1='66' y1='130' x2='66' y2='152'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 140px 160px;
+  animation: cair .9s linear infinite;
+}
+.chuva-cai.perto { background-size: 220px 250px; animation-duration: .6s; }
+.tema-chuva-dia .chuva-cai { opacity: .35; }
+.tema-chuva-dia .chuva-cai.perto { opacity: .5; }
+.tema-chuva-noite .chuva-cai { opacity: .22; }
+.tema-chuva-noite .chuva-cai.perto { opacity: .35; }
+
+@keyframes passar { from { translate: -260px 0; } to { translate: 110vw 0; } }
+@keyframes cair { from { background-position: 0 0; } to { background-position: 0 160px; } }
+.chuva-cai.perto { animation-name: cair-perto; }
+@keyframes cair-perto { from { background-position: 0 0; } to { background-position: 0 250px; } }
+@keyframes piscar { from { filter: brightness(.7); } to { filter: brightness(1.15); } }
+@keyframes brilhar { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ceu > div, .ceu > div::before, .ceu > div::after { animation: none !important; }
+}
+
+/* ---------- Conteúdo ---------- */
+main { max-width: 480px; margin: 0 auto; padding: 16px; position: relative; }
+header h1 { margin: 8px 0 0; font-size: 1.6rem; text-shadow: 0 1px 8px rgba(0, 0, 0, .2); }
 .sub { margin: 2px 0 16px; color: var(--suave); font-size: .9rem; }
-.card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+.card {
+  background: var(--card); border: 1px solid var(--borda); border-radius: 20px;
+  padding: 16px; margin-bottom: 14px;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  transition: background .8s ease;
+}
 h2 { font-size: 1rem; margin: 0 0 12px; color: var(--suave); font-weight: 600; }
-.destaque { text-align: center; padding: 24px 16px; }
-.rotulo { margin: 0; color: var(--suave); }
-.numero { font-size: 4.2rem; font-weight: 700; margin: 4px 0; line-height: 1; }
-.numero small { font-size: 1.6rem; margin-left: 2px; color: var(--suave); }
-.resumo { margin: 8px 0 0; }
-.destaque.chuva { background: linear-gradient(160deg, #1f5f9a, #163a5f); }
-.alerta { background: #4a3510; border: 1px solid var(--alerta); display: flex; flex-direction: column; gap: 4px; }
+.rotulo { margin: 0; color: var(--suave); font-size: .92rem; }
+
+.demo-aviso { font-size: .82rem; color: var(--suave); background: var(--card); border: 1px dashed var(--borda); border-radius: 14px; padding: 10px 12px; margin: 0 0 14px; line-height: 1.6; }
+.demo-aviso a { color: var(--texto); }
+
+/* Card principal: está chovendo? e a última chuva */
+.agora { padding: 22px 18px 18px; margin-top: 70px; }
+.status { font-size: 1.9rem; font-weight: 750; margin: 6px 0 4px; line-height: 1.15; letter-spacing: -.01em; }
+.tempo-desc { margin: 0; font-size: 1.05rem; color: var(--suave); }
+.ultima { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--linha); }
+.ultima p { margin: 0; }
+.ultima-rotulo { color: var(--suave); font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; }
+.ultima-quando { font-size: 1.25rem; font-weight: 650; margin-top: 2px !important; }
+.ultima-detalhe { color: var(--suave); font-size: .92rem; margin-top: 2px !important; }
+
+/* Chance de chuva nesta hora */
+.destaque { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.resumo { margin: 4px 0 0; font-size: .9rem; }
+.numero { font-size: 3rem; font-weight: 750; margin: 0; line-height: 1; white-space: nowrap; }
+.numero small { font-size: 1.2rem; margin-left: 2px; color: var(--suave); }
+.destaque.chuva .numero { color: var(--alerta); }
+
+.alerta { background: rgba(74, 53, 16, .75); border: 1px solid var(--alerta); display: flex; flex-direction: column; gap: 4px; }
 .alerta strong { color: var(--alerta); }
+
+/* Barrinhas: próximas horas e histórico */
 .horas { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
 .hora { flex: 0 0 44px; display: flex; flex-direction: column; align-items: center; gap: 4px; scroll-snap-align: start; font-size: .75rem; }
 .barra { width: 22px; height: 90px; background: var(--linha); border-radius: 8px; display: flex; align-items: flex-end; overflow: hidden; }
 .barra span { display: block; width: 100%; background: var(--azul); border-radius: 8px; }
 .barra.alta span { background: var(--alerta); }
-.hora .pct { font-weight: 600; }
-.hora .h { color: var(--suave); }
+.hora .pct, .hist .mm { font-weight: 600; }
+.hora .h, .hist .h { color: var(--suave); }
+
+.historico { display: flex; justify-content: space-between; gap: 4px; }
+.hist { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .75rem; }
+.hist .barra { height: 64px; }
+.hist .mm { color: var(--suave); }
+.hist.choveu .mm { color: var(--texto); }
+
 .dias { list-style: none; margin: 0; padding: 0; }
 .dias li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--linha); }
 .dias li:first-child { border-top: 0; }
